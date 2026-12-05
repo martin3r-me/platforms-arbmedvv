@@ -6,12 +6,16 @@ use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 use Platform\Arbmedvv\Models\Occasion;
 use Platform\Arbmedvv\Services\OccasionService;
+use Illuminate\Database\Eloquent\Model;
+use Platform\Core\Livewire\Concerns\HasPageContext;
 
 /**
  * Detail + inline edit of an occasion.
  */
 class Show extends Component
 {
+    use HasPageContext;
+
     public Occasion $occasion;
 
     public bool $editing = false;
@@ -26,6 +30,19 @@ class Show extends Component
         }
 
         $this->occasion = $occasion;
+    }
+
+    protected function pageContext(): ?Model
+    {
+        return $this->occasion;
+    }
+
+    protected function pageContextOptions(): array
+    {
+        return [
+            'url' => route('arbmedvv.occasions.show', $this->occasion),
+            'source' => 'arbmedvv.occasions.view',
+        ];
     }
 
     protected function rules(): array
